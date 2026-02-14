@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keteladanan Mush'ab bin Umair</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg1:#A5C89E;
+--bg2:#FFFBB1;
+--bg3:#D8E983;
+--accent:#AEB877;
+--glass:rgba(255,255,255,0.25);
+--border:rgba(255,255,255,0.4);
+--text:#1b1b1b;
+}
+
+body.dark{
+--glass:rgba(0,0,0,0.3);
+--border:rgba(255,255,255,0.2);
+--text:#fff;
+background:#111;
+}
+
+body{
+margin:0;
+font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+color:var(--text);
+overflow-x:hidden;
+scroll-behavior:smooth;
+transition:0.4s;
+}
+
+h1{text-align:center;margin-top:30px;}
+.identitas{text-align:center;margin-bottom:20px;font-weight:500;}
+
+.glass{
+background:var(--glass);
+backdrop-filter:blur(15px);
+border:1px solid var(--border);
+border-radius:20px;
+padding:25px;
+margin:20px auto;
+width:90%;
+max-width:900px;
+box-shadow:0 8px 25px rgba(0,0,0,0.1);
+transition:0.4s;
+}
+
+button{
+background:var(--accent);
+border:none;
+padding:10px 20px;
+border-radius:20px;
+cursor:pointer;
+color:#fff;
+font-weight:500;
+transition:0.3s;
+}
+button:hover{transform:scale(1.05);}
+
+.hidden{display:none;}
+
+.timeline-item{
+cursor:pointer;
+margin-bottom:15px;
+padding:15px;
+border-radius:15px;
+background:var(--glass);
+border:1px solid var(--border);
+}
+.timeline-content{display:none;margin-top:10px;}
+
+.hikmah-section{
+margin:60px auto;
+max-width:1100px;
+padding:20px;
+text-align:center;
+}
+
+.hikmah-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.hikmah-item{
+position:relative;
+padding:30px;
+border-radius:25px;
+background:var(--glass);
+border:1px solid var(--border);
+transition:0.4s;
+}
+.hikmah-item:hover{transform:translateY(-8px);}
+
+.hikmah-number{
+position:absolute;
+top:10px;
+right:20px;
+font-size:70px;
+font-weight:800;
+color:rgba(0,0,0,0.06);
+}
+
+/* Reveal Animation */
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:0.8s ease;
+}
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* Page transition */
+.fade-out{animation:fadeOut 0.4s forwards;}
+.fade-in{animation:fadeIn 0.5s ease;}
+
+@keyframes fadeOut{from{opacity:1;}to{opacity:0;}}
+@keyframes fadeIn{from{opacity:0;transform:scale(0.95);}to{opacity:1;transform:scale(1);}}
+
+/* Toggles */
+.toggle-container{
+position:fixed;
+bottom:20px;
+right:20px;
+display:flex;
+gap:10px;
+z-index:9999;
+}
+.toggle-container button{
+width:55px;
+height:55px;
+border-radius:50%;
+border:none;
+background:#ffffffcc;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+cursor:pointer;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Snow */
+#snowCanvas{
+position:fixed;
+top:0;
+left:0;
+width:100vw;
+height:100vh;
+pointer-events:none;
+z-index:1;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snowCanvas"></canvas>
+
+<div class="toggle-container">
+<button id="darkBtn">🌙</button>
+<button id="musicBtn">🎵</button>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="Backing Vocals.mp3" type="audio/mpeg">
+</audio>
+
+<h1>Keteladanan Mush'ab bin Umair</h1>
+<div class="identitas">
+Diandra Najwa Athaya | IX.7 Digital | Kokurikuler Sirah Seri 3
+</div>
+
+<div id="homeSection">
+
+<div class="glass reveal">
+<h2 style="text-align:center;">Mengapa Kita Perlu Meneladani Mush'ab?</h2>
+<p style="text-align:center;">
+Di tengah dunia yang sering menilai manusia dari harta dan status,
+kisah Mush'ab mengajarkan bahwa nilai sejati terletak pada iman dan pengorbanan.
+</p>
+</div>
+
+<!-- DALIL DI SINI -->
+<div class="glass reveal">
+<b>Dalil Al-Qur'an:</b>
+<p>
+"Di antara orang-orang mukmin itu ada orang-orang yang menepati apa yang telah mereka janjikan kepada Allah."
+(QS. Al-Ahzab: 23)
+</p>
+</div>
+
+<div class="glass reveal">
+<h3>Siapa itu Mush'ab?</h3>
+<button onclick="openAnswer('siapa')">Lihat Jawaban</button>
+</div>
+
+<div class="glass reveal">
+<h3>Bagaimana perjalanan hidupnya?</h3>
+<button onclick="openAnswer('perjalanan')">Lihat Jawaban</button>
+</div>
+
+<div class="glass reveal">
+<h3>Keteladanan Mush'ab bin Umair</h3>
+<button onclick="openAnswer('teladan')">Lihat Jawaban</button>
+</div>
+
+<div class="glass reveal">
+<h3>Timeline Kehidupan</h3>
+
+<div class="timeline-item" onclick="toggleTimeline(this)">
+614 M - Masuk Islam
+<div class="timeline-content">Masuk Islam secara sembunyi-sembunyi.</div>
+</div>
+
+<div class="timeline-item" onclick="toggleTimeline(this)">
+621 M - Duta ke Madinah
+<div class="timeline-content">Diutus menjadi pendakwah pertama.</div>
+</div>
+
+<div class="timeline-item" onclick="toggleTimeline(this)">
+625 M - Syahid di Uhud
+<div class="timeline-content">Gugur sebagai syahid.</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- ANSWER PAGE -->
+<div id="answerSection" class="hidden">
+<div id="answerContent" class="glass"></div>
+<div class="glass" style="text-align:center;">
+<button onclick="backToHome()">Kembali</button>
+</div>
+</div>
+
+<!-- HIKMAH -->
+<section class="hikmah-section reveal">
+<h2>Hikmah Meneladani Mush'ab</h2>
+<div class="hikmah-container">
+<div class="hikmah-item"><span class="hikmah-number">01</span><h3>Iman di Atas Segalanya</h3><p>Iman lebih berharga dari kemewahan.</p></div>
+<div class="hikmah-item"><span class="hikmah-number">02</span><h3>Berani dalam Prinsip</h3><p>Tetap teguh meski diuji.</p></div>
+<div class="hikmah-item"><span class="hikmah-number">03</span><h3>Dakwah dengan Lembut</h3><p>Mengajak dengan akhlak.</p></div>
+<div class="hikmah-item"><span class="hikmah-number">04</span><h3>Totalitas Pengorbanan</h3><p>Pengorbanan adalah kemuliaan.</p></div>
+</div>
+</section>
+
+<!-- REFLEKSI PALING BAWAH -->
+<div class="glass reveal">
+<h3>Refleksi</h3>
+<p>
+Sebagai pelajar, kita mungkin tidak menghadapi ujian seperti Mush'ab,
+tetapi kita diuji dengan kenyamanan dan pilihan hidup.
+Kisah beliau mengingatkan bahwa keteguhan iman adalah pondasi utama
+dalam membangun masa depan.
+</p>
+</div>
+
+<script>
+function openAnswer(type){
+const home=document.getElementById("homeSection");
+const answer=document.getElementById("answerSection");
+const box=document.getElementById("answerContent");
+
+home.classList.add("fade-out");
+
+setTimeout(()=>{
+home.classList.add("hidden");
+home.classList.remove("fade-out");
+answer.classList.remove("hidden");
+answer.classList.add("fade-in");
+
+let content="";
+if(type==="siapa"){
+content="<h2>Siapa Mush'ab?</h2><p>Mush’ab bin Umair adalah salah satu sahabat Nabi Muhammad ﷺ yang termasuk golongan as-sabiqun al-awwalun, yaitu orang-orang yang pertama masuk Islam. Ia berasal dari suku Quraisy, Bani Abdi ad-Dar, di Makkah. Sebelum memeluk Islam, Mush’ab dikenal sebagai pemuda bangsawan yang tampan, berpakaian rapi, dan hidup dalam kemewahan. </p><p>Namun setelah masuk Islam, ia mendapat penentangan keras dari keluarganya hingga dikucilkan dan kehilangan seluruh kenikmatan hidupnya. Meski begitu, ia tetap teguh dalam keimanannya. Mush’ab kemudian dipercaya oleh Nabi Muhammad ﷺ sebagai dai pertama yang diutus ke Yatsrib (Madinah) untuk mengajarkan Islam dan Al-Qur’an. Ia dikenal sebagai pribadi yang lembut, cerdas, sabar, dan kuat dalam mempertahankan keyakinannya.</p>";
+}
+if(type==="perjalanan"){
+content="<h2>Perjalanan Hidup</h2><p>Perjalanan hidup Mush’ab bin Umair seperti kisah tentang perubahan arah angin yang besar dalam hidup seseorang</p><p>Ia lahir di Makkah dari keluarga Quraisy yang terpandang dan kaya raya. Sejak muda, Mush’ab dikenal sebagai pemuda paling tampan dan paling rapi di kota itu. Pakaiannya halus, wangiannya mahal, dan hidupnya dipenuhi kenyamanan. Banyak orang mengenalnya sebagai simbol kemewahan anak bangsawan Makkah.</p><p>Namun ketika ia mendengar dakwah Nabi Muhammad ﷺ, hatinya tersentuh dan ia memutuskan masuk Islam secara diam-diam. Keputusan itu mengubah seluruh jalan hidupnya. Keluarganya sangat marah, bahkan ia dikurung dan ditekan agar meninggalkan Islam. Harta dan fasilitasnya dicabut. Dari pemuda yang terbiasa hidup serba ada, ia belajar hidup sederhana dan penuh ujian. Meski begitu, imannya tetap kuat.</p><p>Mush’ab kemudian menjadi salah satu sahabat yang dipercaya Rasulullah ﷺ untuk menyebarkan ajaran Islam. Ia diutus ke Yatsrib untuk mengajarkan Al-Qur’an dan membimbing orang-orang yang baru masuk Islam. Dengan sikapnya yang lembut dan tutur katanya yang baik, banyak penduduk Yatsrib menerima Islam melalui dakwahnya.</p><p>Akhir hidupnya diisi dengan keteguhan dan pengorbanan. Dari seorang bangsawan Makkah menjadi pejuang iman yang sederhana, perjalanan hidup Mush’ab bin Umair menunjukkan bahwa keyakinan bisa mengubah seseorang lebih indah daripada kemewahan dunia mana pun.</p>";
+}
+if(type==="teladan"){
+content="<h2>Keteladanan</h2><p>Keteladanan Mush’ab bin Umair bersinar dari pilihan hidupnya yang penuh keberanian dan keteguhan</p><p>Pertama, ia mencontohkan keimanan yang kuat. Meski berasal dari keluarga kaya dan hidup dalam kemewahan, ia rela meninggalkan semua itu demi mempertahankan keyakinannya. Ia tidak goyah walaupun mendapat tekanan dan penolakan dari keluarganya.</p><p>Kedua, ia menunjukkan kesederhanaan dan pengorbanan. Dari seorang pemuda bangsawan yang terbiasa hidup nyaman, ia berubah menjadi pribadi yang sederhana tanpa mengeluh. Ia membuktikan bahwa nilai seseorang bukan terletak pada harta, tetapi pada iman dan akhlaknya.</p><p>Ketiga, ia menjadi teladan dalam berdakwah dengan lembut dan bijaksana. Saat diutus ke Yatsrib, ia mengajarkan Islam dengan tutur kata yang baik dan sikap yang santun, sehingga banyak orang tertarik dan menerima ajaran Islam.</p><p>Dari kehidupannya, kita belajar tentang keteguhan prinsip, keberanian mengambil keputusan yang benar, serta kesabaran dalam menghadapi ujian. Mush’ab bin Umair adalah contoh bahwa kemuliaan sejati lahir dari hati yang teguh dan akhlak yang indah.</p>";
+}
+box.innerHTML=content;
+window.scrollTo(0,0);
+},400);
+}
+
+function backToHome(){
+const home=document.getElementById("homeSection");
+const answer=document.getElementById("answerSection");
+
+answer.classList.add("fade-out");
+
+setTimeout(()=>{
+answer.classList.add("hidden");
+answer.classList.remove("fade-out");
+home.classList.remove("hidden");
+home.classList.add("fade-in");
+window.scrollTo(0,0);
+},400);
+}
+
+function toggleTimeline(el){
+let content=el.querySelector(".timeline-content");
+content.style.display=content.style.display==="block"?"none":"block";
+}
+
+/* Reveal */
+function revealOnScroll(){
+const reveals=document.querySelectorAll(".reveal");
+for(let i=0;i<reveals.length;i++){
+let windowHeight=window.innerHeight;
+let elementTop=reveals[i].getBoundingClientRect().top;
+if(elementTop < windowHeight-100){
+reveals[i].classList.add("active");
+}
+}
+}
+window.addEventListener("scroll",revealOnScroll);
+revealOnScroll();
+
+/* Dark mode */
+document.getElementById("darkBtn").onclick=function(){
+document.body.classList.toggle("dark");
+this.textContent=document.body.classList.contains("dark")?"☀":"🌙";
+};
+
+/* Music */
+const music=document.getElementById("bgMusic");
+document.getElementById("musicBtn").onclick=function(){
+if(music.paused){music.play();this.textContent="⏸";}
+else{music.pause();this.textContent="🎵";}
+};
+
+/* Snow */
+const canvas=document.getElementById("snowCanvas");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let snow=[];
+for(let i=0;i<120;i++){
+snow.push({x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*3+1,
+d:Math.random()*1});
+}
+
+function drawSnow(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="white";
+ctx.beginPath();
+for(let i=0;i<snow.length;i++){
+let f=snow[i];
+ctx.moveTo(f.x,f.y);
+ctx.arc(f.x,f.y,f.r,0,Math.PI*2,true);
+}
+ctx.fill();
+moveSnow();
+}
+
+let angle=0;
+function moveSnow(){
+angle+=0.01;
+for(let i=0;i<snow.length;i++){
+let f=snow[i];
+f.y+=Math.cos(angle+f.d)+1+f.r/2;
+f.x+=Math.sin(angle)*2;
+if(f.y>canvas.height){
+snow[i]={x:Math.random()*canvas.width,y:0,r:f.r,d:f.d};
+}
+}
+}
+setInterval(drawSnow,33);
+</script>
+
+</body>
+</html>
